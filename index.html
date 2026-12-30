@@ -73,6 +73,8 @@ button{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:5
 body.reading .t,body.reading #imp,body.reading #btn{display:none}
 #again{background:#ffda91;color:#241c45;font-weight:900;box-shadow:0 0 30px #ffd27a55}
 #again:hover{background:#fff1c7}
+#aiLink{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:11px 24px;border:1px solid var(--gold);border-radius:99px;background:#161d49ed;color:var(--gold);font-size:16px;white-space:nowrap;text-decoration:none}
+#aiLink:hover{background:#303968}
 </style>
 </head>
 <body>
@@ -88,6 +90,7 @@ body.reading .t,body.reading #imp,body.reading #btn{display:none}
   <div id="impOut"></div>
 </div>
 
+<a id="aiLink" target="_blank" rel="noopener noreferrer" hidden>看看 2026 AI 上限</a>
 <button id="again" hidden>重拆礼物</button>
 <script>
 let portrait=null;
@@ -142,6 +145,8 @@ function score(){
 function restart(drawNew=true){
  portrait=null;
  document.body.classList.remove('reading');
+ $('aiLink').hidden=true;
+ $('aiLink').removeAttribute('href');
  $('again').hidden=true;
  nextFw=0;
  t0=performance.now();opened=false;shown=-1;line=-1;parts=[];dots=[];
@@ -300,6 +305,10 @@ function renderPortrait(now){
    }
  }else if($('again').hidden){
    p.layer=p.sparks=null;
+   const link=$('aiLink');
+   if(['WWJ','HXB','CQ'].includes(p.raw))link.href='https://gostop012.github.io/Lathe-Face-Groove-Arc/';
+   if(['XS','YSB','YMS','WLZ','GHY','WW'].includes(p.raw))link.href='https://gostop012.github.io/ToleranceBreakpointTableWEB/cmm/';
+   link.hidden=!link.hasAttribute('href');
    $('again').hidden=false;
    $('again').focus({preventScroll:true});
  }
